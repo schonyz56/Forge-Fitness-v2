@@ -1,10 +1,13 @@
 {
   "name": "forge-training-2",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0-rc.3",
   "private": true,
   "scripts": {
     "test": "node tests.js",
     "serve": "python3 -m http.server 8080",
-    "audit": "node audit-integration.js"
+    "audit": "node audit-integration.js",
+    "test:strength": "node strength-program-tests.js",
+    "test:timer": "node timer-tests.js",
+    "test:smoke": "node acceptance-smoke.js"
   }
 }

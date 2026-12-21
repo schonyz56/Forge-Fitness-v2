@@ -5,7 +5,7 @@ assert(F.MOVES.length>=150);
 const p=F.newProfile('Zack');assert.strictEqual(F.plateLoads(p).at(-1).weight,330);assert.strictEqual(F.loadAtOrBelow(137,p).weight,135);
 for(const days of [3,4,5]){const s=F.schedule(days);assert.strictEqual(s.length,days);for(const lift of F.LIFTS)assert(s.flat().some(x=>x.lift===lift&&x.role==='P'),`missing ${lift} primary for ${days}`);}
 for(const lift of F.LIFTS)F.setMax(p,lift,{squat:145,bench:100,deadlift:200,press:65}[lift]);
-let r=F.prescription(p,'squat','P');assert.strictEqual(r.week,1);assert(r.top&&r.back);
+let r=F.prescription(p,'squat','P');assert.strictEqual(r.week,1);assert(r.top&&!r.back);
 assert.strictEqual(F.logStrength(p,{lift:'squat',role:'P',status:'missed',sets:[]}).outcome,'missed');assert.strictEqual(p.lifts.squat.week,1);
 for(let i=0;i<3;i++){const rx=F.prescription(p,'squat','P');const sets=[rx.top,rx.back].filter(Boolean).flatMap(part=>Array.from({length:part.sets},()=>({weight:Math.max(45,part.loading?.weight||45),reps:part.reps})));F.logStrength(p,{lift:'squat',role:'P',status:'completed',sets,rir:3});}assert.strictEqual(p.lifts.squat.week,4);
 {const rx=F.prescription(p,'squat','P');const sets=[rx.top,rx.back].filter(Boolean).flatMap(part=>Array.from({length:part.sets},()=>({weight:Math.max(45,part.loading?.weight||45),reps:part.reps})));F.logStrength(p,{lift:'squat',role:'P',status:'completed',sets,rir:4});}assert.strictEqual(p.lifts.squat.tm,155);
